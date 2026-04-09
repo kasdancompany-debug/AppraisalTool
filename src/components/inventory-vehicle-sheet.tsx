@@ -42,7 +42,7 @@ function DetailRow({
 }) {
   return (
     <div className="grid gap-1 sm:grid-cols-[minmax(0,7.5rem)_1fr] sm:gap-x-6 sm:gap-y-0">
-      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+      <dt className="pp-micro-label">
         {label}
       </dt>
       <dd
@@ -67,7 +67,7 @@ function SectionTitle({
   return (
     <p
       id={id}
-      className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/90"
+      className="pp-meta-key"
     >
       {children}
     </p>
@@ -156,11 +156,11 @@ export function InventoryVehicleSheet({
         <SheetHeader className="shrink-0 space-y-3 border-b border-border/60 bg-muted/[0.05] px-5 pb-4 pt-4">
           <div className="flex flex-wrap items-start justify-between gap-3 pr-10">
             <div className="min-w-0 flex-1 space-y-1">
-              <SheetTitle className="text-[17px] font-semibold tracking-tight">
+              <SheetTitle className="text-[17px] font-semibold tracking-[-0.02em] leading-tight">
                 {titleParts.primary}
               </SheetTitle>
               {titleParts.secondary ? (
-                <SheetDescription className="text-[13px] text-muted-foreground">
+                <SheetDescription className="pp-copy-subtitle text-muted-foreground">
                   {titleParts.secondary}
                 </SheetDescription>
               ) : (
@@ -301,7 +301,7 @@ export function InventoryVehicleSheet({
                   </dl>
                   {valuationLines.length > 0 ? (
                     <div className="rounded-xl border border-border/55 bg-muted/[0.04] px-3.5 py-3 ring-1 ring-black/[0.02]">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                      <p className="pp-micro-label-sm">
                         Notes
                       </p>
                       <div className="mt-2 space-y-2">

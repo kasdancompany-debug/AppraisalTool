@@ -16,8 +16,8 @@ export default function AppError({
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-center text-foreground">
-      <h1 className="text-lg font-semibold">Something went wrong</h1>
-      <p className="max-w-md text-sm text-muted-foreground">
+      <h1 className="pp-heading-panel">Something went wrong</h1>
+      <p className="pp-copy-subtitle max-w-md">
         {error.message?.trim()
           ? error.message
           : "The app hit an unexpected error. Try again or refresh the page."}

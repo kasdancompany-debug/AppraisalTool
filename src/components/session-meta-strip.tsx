@@ -27,7 +27,7 @@ export function SessionMetaLine({
   return (
     <p
       className={cn(
-        "text-[11px] leading-relaxed text-muted-foreground tabular-nums",
+        "text-[11px] font-normal leading-[1.5] text-muted-foreground tabular-nums",
         className
       )}
     >
@@ -46,11 +46,9 @@ export function SessionMetaLine({
 
 export function SessionMetaStrip({ meta }: { meta: AnalysisSessionMeta }) {
   return (
-    <div className="mt-3 rounded-lg border border-border/55 bg-muted/[0.05] px-3 py-2.5 ring-1 ring-black/[0.02]">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        Session
-      </p>
-      <SessionMetaLine meta={meta} className="mt-1.5" />
+    <div className="pp-glass-sheen mt-2.5 rounded-lg border border-border/50 bg-background/[0.55] px-3 py-2 ring-1 ring-black/[0.02] backdrop-blur-sm supports-[backdrop-filter]:bg-background/[0.48] dark:border-border/50 dark:bg-background/[0.25] dark:ring-white/[0.04] dark:supports-[backdrop-filter]:bg-background/[0.2]">
+      <p className="pp-micro-label-sm">Session</p>
+      <SessionMetaLine meta={meta} className="mt-1" />
     </div>
   );
 }

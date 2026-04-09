@@ -57,9 +57,7 @@ export function EstimatedValueCell({
               align="end"
               className="max-w-[min(20rem,calc(100vw-2rem))] space-y-2 px-3 py-2.5 text-left text-[12px] leading-snug"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                Estimate details
-              </p>
+              <p className="pp-micro-label">Estimate details</p>
               <div className="space-y-2">
                 {lines.map((line, i) => (
                   <p

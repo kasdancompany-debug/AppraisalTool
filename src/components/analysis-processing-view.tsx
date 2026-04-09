@@ -20,18 +20,18 @@ function skeletonBlock(className?: string) {
 function SummaryCardsSkeleton() {
   return (
     <div
-      className="grid min-h-[124px] min-w-0 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5"
+      className="grid min-h-[108px] min-w-0 gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5"
       aria-hidden
     >
       {Array.from({ length: 5 }).map((_, i) => (
         <div
           key={i}
-          className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-soft ring-1 ring-black/[0.03]"
+          className="pp-glass-sheen rounded-2xl border border-border/44 bg-card/[0.9] shadow-[0_0_0_1px_hsl(0_0%_100%/0.07),0_1px_2px_hsl(var(--foreground)/0.026),0_10px_28px_-14px_hsl(var(--foreground)/0.065)] ring-1 ring-black/[0.02] backdrop-blur-sm supports-[backdrop-filter]:bg-card/[0.86] dark:border-border/50 dark:bg-card/[0.78] dark:shadow-[0_0_0_1px_hsl(0_0%_100%/0.035),0_1px_2px_hsl(0_0%_0%/0.18),0_10px_28px_-14px_hsl(0_0%_0%/0.28)] dark:ring-white/[0.04] dark:supports-[backdrop-filter]:bg-card/[0.72]"
         >
           <div className="h-1 w-full bg-muted/50" />
-          <div className="flex items-start gap-4 p-6">
-            {skeletonBlock("h-12 w-12 shrink-0 rounded-xl")}
-            <div className="min-w-0 flex-1 space-y-3 pt-0.5">
+          <div className="flex items-center gap-3 p-4 sm:gap-3.5 sm:p-5">
+            {skeletonBlock("h-11 w-11 shrink-0 rounded-xl")}
+            <div className="min-w-0 flex-1 space-y-2.5">
               {skeletonBlock("h-3 w-24")}
               {skeletonBlock("h-9 w-16 max-w-full")}
             </div>
@@ -46,12 +46,12 @@ function TableAreaSkeleton() {
   const rows = 9;
   return (
     <div
-      className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-soft ring-1 ring-black/[0.03]"
+      className="pp-glass-sheen rounded-2xl border border-border/48 bg-card/[0.9] shadow-[0_0_0_1px_hsl(0_0%_100%/0.07),var(--shadow-soft)] ring-1 ring-black/[0.025] backdrop-blur-sm supports-[backdrop-filter]:bg-card/[0.86] dark:border-border/55 dark:bg-card/[0.78] dark:shadow-[0_0_0_1px_hsl(0_0%_100%/0.04),0_1px_2px_hsl(0_0%_0%/0.2),0_8px_24px_-4px_hsl(0_0%_0%/0.28)] dark:ring-white/[0.04] dark:supports-[backdrop-filter]:bg-card/[0.72]"
       aria-hidden
     >
-      <div className="border-b border-border/60 bg-muted/[0.06] px-4 py-4 lg:px-6 lg:py-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="min-w-0 flex-1 space-y-3">
+      <div className="border-b border-border/55 bg-muted/[0.05] px-4 py-3 backdrop-blur-[2px] lg:px-5 lg:py-4 dark:bg-muted/[0.06]">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0 flex-1 space-y-2.5">
             {skeletonBlock("h-3 w-28")}
             {skeletonBlock("h-4 max-w-md")}
             <div className="flex flex-wrap gap-2">
@@ -70,7 +70,7 @@ function TableAreaSkeleton() {
         </div>
       </div>
       <div className="border-b border-border/50 bg-muted/[0.04] px-2">
-        <div className="flex gap-2 overflow-hidden py-3">
+        <div className="flex gap-2 overflow-hidden py-2.5">
           {Array.from({ length: 10 }).map((_, i) => (
             <div key={i} className="h-8 min-w-[4.5rem] shrink-0">
               {skeletonBlock("h-full w-full rounded-md")}
@@ -82,7 +82,7 @@ function TableAreaSkeleton() {
         {Array.from({ length: rows }).map((_, r) => (
           <div
             key={r}
-            className="flex items-center gap-2 border-b border-border/30 py-3 last:border-0"
+            className="flex items-center gap-2 border-b border-border/30 py-2.5 last:border-0"
           >
             {skeletonBlock("h-4 min-w-[100px] flex-[1.1]")}
             {skeletonBlock("h-4 w-10 shrink-0")}
@@ -170,34 +170,30 @@ export function AnalysisProcessingView({
   return (
     <section
       className={cn(
-        "space-y-10 animate-in fade-in duration-500",
+        "space-y-8 animate-in fade-in duration-500",
         className
       )}
       aria-busy="true"
       aria-live="polite"
     >
-      <div className="flex min-h-[4.5rem] flex-col gap-6 border-b border-border/60 pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex min-h-[4rem] flex-col gap-5 border-b border-border/60 pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            Overview
-          </p>
-          <h2 className="mt-1 text-xl font-semibold tracking-tight text-foreground">
-            {primary}
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          <p className="pp-micro-label">Overview</p>
+          <h2 className="pp-heading-section mt-1">{primary}</h2>
+          <p className="pp-copy-subtitle mt-2 max-w-2xl">
             {secondary}
           </p>
           {largeFile && phase === "valuing" ? (
-            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-muted-foreground/90">
+            <p className="pp-copy-subtitle mt-2 max-w-2xl text-muted-foreground/90">
               Tip: avoid closing this tab until processing finishes—your file
               is not re-uploaded if you refresh.
             </p>
           ) : null}
-          <div className="mt-5">
+          <div className="mt-4">
             <IndeterminateBar />
           </div>
         </div>
-        <div className="flex min-w-0 flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end">
+        <div className="flex min-w-0 flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:justify-end">
           <div className="flex flex-wrap justify-end gap-2 opacity-40">
             <div className="h-9 w-[7.5rem] rounded-md bg-muted/60 ring-1 ring-border/50" />
             <div className="h-9 w-[7.5rem] rounded-md bg-muted/60 ring-1 ring-border/50" />
@@ -210,12 +206,12 @@ export function AnalysisProcessingView({
       {phase === "valuing" ? (
         <p
           key={hintIndex}
-          className="max-w-3xl text-[12px] leading-relaxed text-muted-foreground/90 transition-opacity duration-300"
+          className="max-w-3xl text-[12px] font-normal leading-[1.55] text-muted-foreground/90 transition-opacity duration-300"
         >
           {VALUING_HINTS[hintIndex]}
         </p>
       ) : (
-        <p className="max-w-3xl text-[12px] leading-relaxed text-muted-foreground/90">
+        <p className="max-w-3xl text-[12px] font-normal leading-[1.55] text-muted-foreground/90">
           Parsing runs entirely in your browser before any valuation request is
           sent.
         </p>

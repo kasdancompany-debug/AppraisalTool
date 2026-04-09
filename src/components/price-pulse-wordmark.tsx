@@ -15,8 +15,8 @@ export function PricePulseWordmark({
   return (
     <Tag
       className={cn(
-        "text-balance font-semibold tracking-tight text-foreground",
-        "text-[2.375rem] leading-[1.05] sm:text-[2.625rem] md:text-[2.875rem]",
+        "text-balance font-semibold tracking-[-0.035em] text-foreground",
+        "text-[2.375rem] leading-[1.04] sm:text-[2.625rem] sm:leading-[1.05] md:text-[2.875rem] md:leading-[1.05]",
         className
       )}
     >

@@ -28,7 +28,7 @@ export function FilterBar({ value, onChange, className }: FilterBarProps) {
   return (
     <div
       className={cn(
-        "inline-flex min-w-0 max-w-full flex-wrap items-center gap-1 rounded-2xl border border-border/70 bg-muted/40 p-1.5 shadow-inner",
+        "inline-flex min-w-0 max-w-full flex-wrap items-center gap-1 rounded-2xl border border-border/70 bg-muted/40 p-1 shadow-inner",
         className
       )}
       role="tablist"
@@ -45,10 +45,11 @@ export function FilterBar({ value, onChange, className }: FilterBarProps) {
             aria-selected={active}
             onClick={() => onChange(id)}
             className={cn(
-              "rounded-xl px-4 py-2 text-[13px] font-medium transition-all duration-200",
+              "rounded-xl px-3.5 py-1.5 text-[13px] font-medium tracking-[-0.01em] transition-[color,background-color,box-shadow,transform] duration-premium ease-premium",
               active
                 ? "bg-card text-foreground shadow-soft ring-1 ring-border/80"
-                : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                :               "text-muted-foreground hover:bg-muted/55 hover:text-foreground active:scale-[0.99]",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             )}
           >
             {label}

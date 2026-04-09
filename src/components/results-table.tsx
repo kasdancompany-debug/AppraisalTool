@@ -47,7 +47,7 @@ import {
 } from "lucide-react";
 
 const COLS = 13;
-const ROW_HEIGHT = 52;
+const ROW_HEIGHT = 48;
 const VIRTUAL_OVERSCAN = 10;
 
 /** Keeps header/body columns aligned; min-width preserves horizontal scroll feel */
@@ -96,7 +96,7 @@ function StockNumberCell({ value }: { value: string | null }) {
       aria-label={`Copy stock number ${display}`}
       className={cn(
         "group inline-flex max-w-full min-w-0 items-center gap-1 rounded-md px-1 py-0.5 text-left font-mono text-[12px]",
-        "text-foreground/90 transition-colors hover:bg-muted/75",
+        "text-foreground/90 transition-[background-color,color] duration-premium ease-premium hover:bg-muted/75",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"
       )}
       title="Click to copy stock number"
@@ -165,7 +165,7 @@ function SortableHead({
     >
       <div
         className={cn(
-          "flex h-12 min-w-0 items-stretch",
+          "flex h-10 min-w-0 items-stretch",
           align === "right" && "justify-end"
         )}
       >
@@ -174,7 +174,7 @@ function SortableHead({
           aria-label={sortLabel}
           onClick={() => onSort(column)}
           className={cn(
-            "group flex min-w-0 flex-1 items-center gap-1.5 px-4 text-[12px] font-semibold tracking-tight transition-colors",
+            "group flex min-w-0 flex-1 items-center gap-1.5 px-4 pp-table-head transition-[color,background-color,box-shadow] duration-premium ease-premium",
             align === "right" && "justify-end text-right",
             align === "left" && "justify-start text-left",
             "text-muted-foreground hover:bg-muted/35 hover:text-foreground",
@@ -192,14 +192,14 @@ function SortableHead({
             <InventoryTableHeaderLabel
               text={label}
               className={cn(
-                "text-[12px] font-semibold text-muted-foreground group-hover:text-foreground",
+                "pp-table-head group-hover:text-foreground",
                 active && "text-foreground"
               )}
             />
           </div>
           <Icon
             className={cn(
-              "h-3.5 w-3.5 shrink-0 transition-opacity",
+              "h-3.5 w-3.5 shrink-0 transition-opacity duration-premium ease-premium",
               active
                 ? "text-primary opacity-100"
                 : "opacity-[0.28] text-muted-foreground"
@@ -214,7 +214,7 @@ function SortableHead({
                 <button
                   type="button"
                   className={cn(
-                    "rounded-md p-1 text-muted-foreground transition-colors",
+                    "rounded-md p-1 text-muted-foreground transition-[color,background-color] duration-premium ease-premium",
                     "hover:bg-muted/45 hover:text-foreground",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0"
                   )}
@@ -335,10 +335,10 @@ export function ResultsTable({
       <TableHeader>
         <TableRow className="border-0 hover:bg-transparent hover:shadow-none">
           <TableHead className={cn(STICKY_TH, "min-w-[128px] p-0")} scope="col">
-            <div className="flex h-12 items-center px-4">
+            <div className="flex h-10 items-center px-4">
               <InventoryTableHeaderLabel
                 text="VIN"
-                className="text-[12px] font-semibold tracking-tight text-muted-foreground"
+                className="pp-table-head"
               />
             </div>
           </TableHead>
@@ -350,18 +350,18 @@ export function ResultsTable({
             onSort={onSort}
           />
           <TableHead className={cn(STICKY_TH, "min-w-[72px] p-0")} scope="col">
-            <div className="flex h-12 items-center px-4">
+            <div className="flex h-10 items-center px-4">
               <InventoryTableHeaderLabel
                 text="Make"
-                className="text-[12px] font-semibold tracking-tight text-muted-foreground"
+                className="pp-table-head"
               />
             </div>
           </TableHead>
           <TableHead className={cn(STICKY_TH, "min-w-[88px] p-0")} scope="col">
-            <div className="flex h-12 items-center px-4">
+            <div className="flex h-10 items-center px-4">
               <InventoryTableHeaderLabel
                 text="Model"
-                className="text-[12px] font-semibold tracking-tight text-muted-foreground"
+                className="pp-table-head"
               />
             </div>
           </TableHead>
@@ -408,10 +408,10 @@ export function ResultsTable({
             infoTooltip={DIFF_PERCENT_COLUMN_TOOLTIP}
           />
           <TableHead className={cn(STICKY_TH, "min-w-[108px] p-0")} scope="col">
-            <div className="flex h-12 items-center px-4">
+            <div className="flex h-10 items-center px-4">
               <InventoryTableHeaderLabel
                 text="Status"
-                className="text-[12px] font-semibold tracking-tight text-muted-foreground"
+                className="pp-table-head"
               />
             </div>
           </TableHead>
@@ -423,18 +423,18 @@ export function ResultsTable({
             onSort={onSort}
           />
           <TableHead className={cn(STICKY_TH, "min-w-[118px] p-0")} scope="col">
-            <div className="flex h-12 items-center px-4">
+            <div className="flex h-10 items-center px-4">
               <InventoryTableHeaderLabel
                 text="Lot Location"
-                className="text-[12px] font-semibold tracking-tight text-muted-foreground"
+                className="pp-table-head"
               />
             </div>
           </TableHead>
           <TableHead className={cn(STICKY_TH, "min-w-[112px] p-0")} scope="col">
-            <div className="flex h-12 items-center px-4">
+            <div className="flex h-10 items-center px-4">
               <InventoryTableHeaderLabel
                 text="Stock #"
-                className="text-[12px] font-semibold tracking-tight text-muted-foreground"
+                className="pp-table-head"
               />
             </div>
           </TableHead>
@@ -465,7 +465,7 @@ export function ResultsTable({
                 inventoryRowToneClass(row.status, vi.index),
                 "border-border/30",
                 onRowSelect &&
-                  "cursor-pointer transition-colors hover:bg-muted/25",
+                  "cursor-pointer transition-[background-color,box-shadow] duration-premium ease-premium hover:bg-muted/25",
                 selected &&
                   "bg-muted/30 ring-1 ring-inset ring-primary/20 hover:bg-muted/35"
               )}

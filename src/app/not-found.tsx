@@ -7,8 +7,8 @@ export default function NotFound() {
     <div className="flex min-h-screen flex-col items-center justify-center gap-10 bg-background px-6 py-16 text-center">
       <BrandMark />
       <div className="max-w-md space-y-2">
-        <h1 className="text-xl font-semibold text-foreground">Page not found</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="pp-heading-section">Page not found</h1>
+        <p className="pp-copy-subtitle">
           That page doesn&apos;t exist. Return to the inventory review.
         </p>
       </div>

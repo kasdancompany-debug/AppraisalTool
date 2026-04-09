@@ -4,17 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-[color,background-color,border-color,box-shadow,transform] duration-premium ease-premium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.985]",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-soft hover:bg-primary/92 hover:shadow-elevated",
+          "bg-primary text-primary-foreground shadow-soft hover:bg-primary/91 hover:shadow-elevated",
         secondary:
-          "bg-white text-foreground shadow-soft ring-1 ring-border/80 hover:bg-muted/50 hover:ring-border",
+          "bg-white text-foreground shadow-soft ring-1 ring-border/80 hover:bg-muted/48 hover:ring-border/90",
         outline:
-          "border border-border/90 bg-card shadow-sm hover:bg-muted/40 hover:border-border",
-        ghost: "hover:bg-muted/60 hover:text-foreground",
+          "border border-border/90 bg-card shadow-sm hover:bg-muted/38 hover:border-border/95",
+        ghost:
+          "hover:bg-muted/55 hover:text-foreground",
       },
       size: {
         default: "h-10 px-4 py-2",

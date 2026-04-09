@@ -2,6 +2,10 @@
 
 import { PRICING_STANCE_THRESHOLDS } from "@/lib/inventory/pricingStanceConfig";
 
+/** Hero subtitle — concise utility framing under the PricePulse lockup */
+export const PRICEPULSE_HERO_SUBTITLE =
+  "List pricing against modeled market values. Scan stance, decide faster, export when you are ready.";
+
 const P = PRICING_STANCE_THRESHOLDS.alignedBandHalfWidthPercent;
 
 export const ESTIMATED_VALUE_TOOLTIP =

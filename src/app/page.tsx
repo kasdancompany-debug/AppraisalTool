@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import {
   Download,
   FileUp,
@@ -35,7 +34,7 @@ import { STATUS_LABEL } from "@/lib/statusLabels";
 import { PRICING_STANCE_SUBTITLE } from "@/lib/uxCopy";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
-import { PricePulseWordmark } from "@/components/price-pulse-wordmark";
+import { PricePulseHero } from "@/components/price-pulse-hero";
 import { PricingStanceLegend } from "@/components/pricing-stance-legend";
 import {
   SessionMetaLine,
@@ -359,83 +358,64 @@ export default function HomePage() {
       />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,hsl(var(--muted)/0.35),transparent_38%)]" aria-hidden />
 
-      <main className="relative mx-auto min-w-0 max-w-[1440px] px-4 pb-16 pt-8 sm:px-6 sm:pt-10 lg:px-10 lg:pb-24 lg:pt-12 xl:px-12">
-        <header className="mx-auto mb-12 max-w-4xl lg:mb-14">
-          <div className="rounded-2xl border border-border/60 bg-card/50 px-5 py-8 shadow-sm ring-1 ring-black/[0.03] backdrop-blur-[2px] sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-            <div className="min-w-0 space-y-4 text-center sm:text-left">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-x-8">
-                <div className="flex flex-col items-center gap-3 sm:items-start">
-                  <p className="inline-flex shrink-0 items-center justify-center rounded-md border border-border/80 bg-background/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                    Internal · Sault Nissan
-                  </p>
-                  <h1 className="m-0 flex items-center justify-center gap-2 sm:justify-start sm:gap-2.5">
-                    <Image
-                      src="/pricepulse-logo.png"
-                      alt=""
-                      width={176}
-                      height={176}
-                      priority
-                      className="h-11 w-11 shrink-0 object-contain"
+      <main className="relative mx-auto min-w-0 max-w-[1440px] px-4 pb-12 pt-6 motion-safe:animate-pp-enter motion-safe:opacity-0 motion-reduce:opacity-100 sm:px-6 sm:pt-8 lg:px-10 lg:pb-[4.5rem] lg:pt-10 xl:px-12">
+        <PricePulseHero
+          sessionMeta={sessionMeta}
+          unitsCount={rows?.length ?? null}
+          loading={loading}
+          actions={
+            showResults || backupAvailable ? (
+              <>
+                {showResults ? (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 text-xs text-muted-foreground hover:text-foreground"
+                    onClick={handleClearAnalysis}
+                  >
+                    <Trash2
+                      className="mr-1.5 h-3.5 w-3.5 opacity-70"
                       aria-hidden
                     />
-                    <PricePulseWordmark as="span" />
-                  </h1>
-                </div>
-                <div className="flex flex-1 flex-wrap items-center justify-center gap-2 sm:justify-end sm:pt-1">
-                  {showResults && (
+                    Clear analysis
+                  </Button>
+                ) : null}
+                {!showResults && backupAvailable ? (
+                  <div className="flex w-full max-w-md flex-col items-stretch gap-2 sm:ml-auto sm:w-auto sm:items-end lg:max-w-none lg:items-end">
                     <Button
                       type="button"
-                      variant="ghost"
+                      variant="outline"
                       size="sm"
-                      className="h-8 text-xs text-muted-foreground hover:text-foreground"
-                      onClick={handleClearAnalysis}
+                      className="h-8 shrink-0 text-xs"
+                      disabled={loading}
+                      onClick={handleRestoreBackup}
                     >
-                      <Trash2 className="mr-1.5 h-3.5 w-3.5 opacity-70" aria-hidden />
-                      Clear analysis
+                      <History
+                        className="mr-1.5 h-3.5 w-3.5 opacity-70"
+                        aria-hidden
+                      />
+                      Restore last analysis
                     </Button>
-                  )}
-                  {!showResults && backupAvailable && (
-                    <div className="flex w-full max-w-md flex-col items-stretch gap-2 sm:ml-auto sm:w-auto sm:items-end">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="h-8 shrink-0 text-xs"
-                        disabled={loading}
-                        onClick={handleRestoreBackup}
-                      >
-                        <History
-                          className="mr-1.5 h-3.5 w-3.5 opacity-70"
-                          aria-hidden
+                    {backupPeek ? (
+                      <div className="w-full space-y-1 rounded-lg border border-border/50 bg-background/60 px-3 py-2 text-left shadow-sm ring-1 ring-black/[0.02] sm:max-w-[20rem] sm:text-right">
+                        <p className="pp-micro-label-sm">Cleared run</p>
+                        <SessionMetaLine
+                          meta={backupPeek.meta}
+                          className="text-[11px]"
                         />
-                        Restore last analysis
-                      </Button>
-                      {backupPeek ? (
-                        <div className="w-full space-y-1 rounded-lg border border-border/50 bg-background/60 px-3 py-2 text-left shadow-sm ring-1 ring-black/[0.02] sm:max-w-[20rem] sm:text-right">
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                            Cleared run
-                          </p>
-                          <SessionMetaLine
-                            meta={backupPeek.meta}
-                            className="text-[11px]"
-                          />
-                        </div>
-                      ) : null}
-                    </div>
-                  )}
-                </div>
-              </div>
-              <p className="mx-auto max-w-xl text-sm font-normal leading-[1.72] text-muted-foreground sm:mx-0">
-                Instantly see where your pricing stands, surface hidden
-                opportunities, and make faster, smarter inventory decisions.
-              </p>
-            </div>
-          </div>
-        </header>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
+              </>
+            ) : undefined
+          }
+        />
 
         {persistNotice && (
           <div
-            className="mx-auto mb-8 max-w-3xl rounded-2xl border border-amber-200/90 bg-amber-50/95 px-4 py-3 text-sm text-amber-950 shadow-sm ring-1 ring-amber-100/80 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-50 dark:ring-amber-900/50"
+            className="mx-auto mb-6 max-w-3xl rounded-2xl border border-amber-200/90 bg-amber-50/95 px-4 py-3 text-sm text-amber-950 shadow-sm ring-1 ring-amber-100/80 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-50 dark:ring-amber-900/50"
             role="status"
           >
             {persistNotice}
@@ -443,7 +423,7 @@ export default function HomePage() {
         )}
 
         {error && (
-          <div className="mx-auto mb-10 max-w-2xl">
+          <div className="mx-auto mb-8 max-w-2xl">
             <AnalysisErrorCallout
               message={error.message}
               variant={error.variant}
@@ -452,7 +432,7 @@ export default function HomePage() {
         )}
 
         {warnings.length > 0 && !error && (
-          <div className="mx-auto mb-10 max-w-2xl rounded-2xl border border-amber-200/90 bg-amber-50/90 px-5 py-4 text-sm text-amber-950 shadow-soft ring-1 ring-amber-100/80 dark:border-amber-900 dark:bg-amber-950/35 dark:text-amber-50">
+          <div className="mx-auto mb-8 max-w-2xl rounded-2xl border border-amber-200/90 bg-amber-50/90 px-5 py-4 text-sm text-amber-950 shadow-soft ring-1 ring-amber-100/80 dark:border-amber-900 dark:bg-amber-950/35 dark:text-amber-50">
             {warnings.map((w, i) => (
               <p key={`${i}-${w}`} className="leading-relaxed">
                 {w}
@@ -466,7 +446,8 @@ export default function HomePage() {
               className={cn(
               "mx-auto w-full max-w-3xl",
               loading && "max-w-[1440px]",
-              !loading && "flex flex-col items-center animate-in fade-in duration-500"
+              !loading &&
+                "flex flex-col items-center motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 motion-safe:ease-premium"
             )}
           >
             {loading ? (
@@ -494,18 +475,14 @@ export default function HomePage() {
         )}
 
         {showResults && (
-          <section className="space-y-10 animate-in fade-in slide-in-from-bottom-1 duration-700">
-            <div className="flex flex-col gap-6 border-b border-border/60 pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <section className="space-y-8 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700 motion-safe:ease-premium">
+            <div className="flex flex-col gap-5 border-b border-border/60 pb-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                  Overview
-                </p>
-                <h2 className="mt-1 text-xl font-semibold tracking-tight text-foreground">
-                  Inventory overview
-                </h2>
+                <p className="pp-micro-label">Overview</p>
+                <h2 className="pp-heading-section mt-1">Inventory overview</h2>
                 {sessionMeta ? <SessionMetaStrip meta={sessionMeta} /> : null}
               </div>
-              <div className="flex min-w-0 flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end sm:gap-4">
+              <div className="flex min-w-0 flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
                 <div className="flex flex-wrap justify-end gap-2">
                   <Button variant="outline" size="sm" onClick={handleNewFile}>
                     <FileUp className="mr-2 h-4 w-4 opacity-80" />
@@ -530,7 +507,7 @@ export default function HomePage() {
                     Download Excel
                   </Button>
                 </div>
-                <p className="text-left text-sm tabular-nums text-muted-foreground sm:text-right">
+                <p className="text-left text-[13px] leading-[1.55] tabular-nums text-muted-foreground sm:text-right">
                   <span className="font-medium text-foreground">
                     {displayedRows.length}
                   </span>{" "}
@@ -551,7 +528,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-5">
               <SummaryCards
                 rows={rows!}
                 activeFilter={filter}
@@ -568,19 +545,16 @@ export default function HomePage() {
 
             <div
               className={cn(
-                "overflow-hidden rounded-2xl border border-border/70 bg-card shadow-soft ring-1 ring-black/[0.03]"
+                "pp-glass-sheen rounded-2xl border border-border/48 bg-card/[0.9] shadow-[0_0_0_1px_hsl(0_0%_100%/0.07),var(--shadow-soft)] ring-1 ring-black/[0.025] backdrop-blur-sm supports-[backdrop-filter]:bg-card/[0.86]",
+                "transition-[border-color,box-shadow] duration-premium ease-premium dark:border-border/55 dark:bg-card/[0.78] dark:shadow-[0_0_0_1px_hsl(0_0%_100%/0.04),0_1px_2px_hsl(0_0%_0%/0.2),0_8px_24px_-4px_hsl(0_0%_0%/0.28)] dark:ring-white/[0.04] dark:supports-[backdrop-filter]:bg-card/[0.72]"
               )}
             >
-              <div className="border-b border-border/60 bg-muted/[0.06] px-4 py-4 lg:px-6 lg:py-5">
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                  <div className="min-w-0 flex-1 space-y-3">
+              <div className="border-b border-border/55 bg-muted/[0.05] px-4 py-3 backdrop-blur-[2px] lg:px-5 lg:py-4 dark:bg-muted/[0.06]">
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+                  <div className="min-w-0 flex-1 space-y-2.5">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                        Pricing stance
-                      </p>
-                      <p className="mt-0.5 text-sm text-muted-foreground">
-                        {PRICING_STANCE_SUBTITLE}
-                      </p>
+                      <p className="pp-micro-label">Pricing stance</p>
+                      <p className="pp-copy-subtitle mt-1">{PRICING_STANCE_SUBTITLE}</p>
                     </div>
                     <FilterBar value={filter} onChange={setFilter} />
                     <PricingStanceLegend />
@@ -588,7 +562,7 @@ export default function HomePage() {
                   <div className="w-full shrink-0 lg:max-w-sm">
                     <label
                       htmlFor="inventory-search"
-                      className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground"
+                      className="pp-micro-label mb-1 block"
                     >
                       Search inventory
                     </label>
@@ -603,7 +577,7 @@ export default function HomePage() {
                         placeholder="Search VIN, make, model, stock #, lot…"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="h-10 rounded-xl border-border/70 bg-background/85 pl-9 pr-3 shadow-inner transition-shadow focus-visible:ring-offset-0"
+                        className="h-9 rounded-xl border-border/70 bg-background/85 pl-9 pr-3 text-sm shadow-inner transition-[box-shadow,border-color,background-color] duration-premium ease-premium focus-visible:ring-offset-0"
                         autoComplete="off"
                         spellCheck={false}
                       />

@@ -64,9 +64,21 @@ const config: Config = {
           "0%": { transform: "translateX(-120%)" },
           "100%": { transform: "translateX(380%)" },
         },
+        /** Subtle dashboard mount — opacity + 5px lift, compositor-friendly */
+        "pp-enter": {
+          "0%": { opacity: "0", transform: "translate3d(0, 5px, 0)" },
+          "100%": { opacity: "1", transform: "translate3d(0, 0, 0)" },
+        },
       },
       animation: {
         indeterminate: "indeterminate 2.1s cubic-bezier(0.45, 0, 0.2, 1) infinite",
+        "pp-enter": "pp-enter 520ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards",
+      },
+      transitionTimingFunction: {
+        premium: "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      },
+      transitionDuration: {
+        premium: "280ms",
       },
     },
   },

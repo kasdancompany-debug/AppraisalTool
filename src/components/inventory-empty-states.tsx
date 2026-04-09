@@ -13,12 +13,12 @@ function EmptySurface({
   return (
     <div
       className={cn(
-        "border-t border-border/45 bg-muted/[0.07] px-6 py-14 text-center sm:px-10",
+        "border-t border-border/45 bg-muted/[0.07] px-6 py-11 text-center sm:px-10",
         className
       )}
     >
       <div className="mx-auto max-w-md">
-        <div className="mx-auto mb-5 h-px w-10 bg-border/80" aria-hidden />
+        <div className="mx-auto mb-4 h-px w-10 bg-border/80" aria-hidden />
         {children}
       </div>
     </div>
@@ -30,21 +30,19 @@ export function InitialUploadAside({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "mt-10 w-full rounded-2xl border border-border/70 bg-card/80 px-6 py-10 text-center shadow-soft ring-1 ring-black/[0.03] sm:px-10",
+        "pp-glass-sheen mt-8 w-full rounded-2xl border border-border/48 bg-card/[0.88] px-6 py-8 text-center shadow-[0_0_0_1px_hsl(0_0%_100%/0.07),var(--shadow-soft)] ring-1 ring-black/[0.025] backdrop-blur-sm supports-[backdrop-filter]:bg-card/[0.84] sm:px-10 dark:border-border/55 dark:bg-card/[0.74] dark:shadow-[0_0_0_1px_hsl(0_0%_100%/0.04),0_1px_2px_hsl(0_0%_0%/0.18),0_8px_24px_-4px_hsl(0_0%_0%/0.26)] dark:ring-white/[0.04] dark:supports-[backdrop-filter]:bg-card/[0.68]",
         className
       )}
     >
-      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        Import guidance
-      </p>
-      <p className="mt-3 text-base font-semibold tracking-tight text-foreground">
+      <p className="pp-micro-label">Import guidance</p>
+      <p className="pp-heading-panel mt-2.5">
         Use your DMS or spreadsheet export
       </p>
-      <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+      <p className="pp-copy-subtitle mx-auto mt-2 max-w-md">
         Standard columns—VIN, year, make, model, mileage, price, stock #, lot—map
         automatically. No template configuration required.
       </p>
-      <p className="mx-auto mt-5 max-w-md border-t border-border/50 pt-5 text-sm font-medium leading-snug text-foreground/90">
+      <p className="mx-auto mt-4 max-w-md border-t border-border/50 pt-4 text-[13px] font-medium leading-snug tracking-[-0.01em] text-foreground/90">
         Drop a file in the area above, or choose <span className="whitespace-nowrap">Browse</span>.
       </p>
     </div>
@@ -61,16 +59,14 @@ export function InventoryEmptyFilterState({
 }) {
   return (
     <EmptySurface className={className}>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        Active filter
-      </p>
-      <p className="mt-2 text-base font-semibold tracking-tight text-foreground">
+      <p className="pp-micro-label">Active filter</p>
+      <p className="pp-heading-panel mt-2">
         No units in “{statusLabel}”
       </p>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+      <p className="pp-copy-subtitle mt-2">
         This import has no vehicles in that pricing stance right now.
       </p>
-      <p className="mt-5 text-sm font-medium leading-snug text-foreground/90">
+      <p className="mt-4 text-sm font-medium leading-snug text-foreground/90">
         Set the filter to <span className="font-medium">All</span> to see the full
         list, or confirm your export if this looks wrong.
       </p>
@@ -86,14 +82,12 @@ export function InventoryEmptySearchState({
   className?: string;
 }) {
   return (
-    <EmptySurface className={cn("py-16", className)}>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        Search
-      </p>
-      <p className="mt-2 text-base font-semibold tracking-tight text-foreground">
+    <EmptySurface className={cn("py-12", className)}>
+      <p className="pp-micro-label">Search</p>
+      <p className="pp-heading-panel mt-2">
         No matching units
       </p>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+      <p className="pp-copy-subtitle mt-2">
         Try a shorter term, part of a VIN or stock number, or fewer words.
         Search applies within your current stance filter.
       </p>
@@ -107,7 +101,7 @@ export function InventoryEmptySearchState({
         >
           Clear search
         </Button>
-        <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
+        <p className="pp-copy-subtitle mt-3">
           Clears the search box and shows all units for the current filter.
         </p>
       </div>
@@ -157,10 +151,10 @@ export function AnalysisErrorCallout({
           aria-hidden
         />
         <div className="min-w-0 space-y-2">
-          <p className="font-semibold tracking-tight text-rose-950 dark:text-rose-50">
+          <p className="text-[15px] font-semibold tracking-[-0.018em] text-rose-950 dark:text-rose-50">
             {title}
           </p>
-          <p className="leading-relaxed text-rose-900/95 dark:text-rose-100/95">
+          <p className="text-[13px] font-normal leading-[1.62] text-rose-900/95 dark:text-rose-100/95">
             {message}
           </p>
           {footer}

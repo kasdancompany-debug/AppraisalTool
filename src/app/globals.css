@@ -47,3 +47,66 @@
     text-wrap: balance;
   }
 }
+
+@layer components {
+  .pp-micro-label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.17em] text-muted-foreground;
+  }
+  .pp-micro-label-sm {
+    @apply text-[10px] font-semibold uppercase tracking-[0.19em] text-muted-foreground;
+  }
+  .pp-micro-label-eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground;
+  }
+  .pp-meta-key {
+    @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/90;
+  }
+  .pp-heading-section {
+    @apply text-xl font-semibold tracking-[-0.024em] leading-[1.2] text-foreground;
+  }
+  .pp-heading-panel {
+    @apply text-[15px] font-semibold tracking-[-0.018em] leading-snug text-foreground;
+  }
+  .pp-copy-subtitle {
+    @apply text-[13px] font-normal leading-[1.62] text-muted-foreground;
+  }
+  .pp-kpi-value {
+    @apply mt-1 text-[1.625rem] font-semibold tabular-nums tracking-[-0.032em] text-foreground sm:mt-1.5 sm:text-[1.875rem] sm:leading-none sm:tracking-[-0.038em];
+  }
+  .pp-table-head {
+    @apply text-[12px] font-semibold tracking-[-0.02em] text-muted-foreground;
+  }
+  .pp-insight-stat {
+    @apply mr-1.5 inline-block align-baseline text-[1.375rem] font-semibold tabular-nums tracking-[-0.032em] text-foreground sm:text-2xl sm:tracking-[-0.038em];
+  }
+  .pp-insight-copy {
+    @apply text-[13px] font-medium leading-[1.55] text-muted-foreground;
+  }
+
+  .pp-glass-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .pp-glass-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      hsl(0 0% 100% / 0.16) 0%,
+      hsl(0 0% 100% / 0.035) 32%,
+      transparent 50%
+    );
+    opacity: 0.92;
+  }
+  .dark .pp-glass-sheen::before {
+    background: linear-gradient(
+      180deg,
+      hsl(0 0% 100% / 0.045) 0%,
+      transparent 44%
+    );
+    opacity: 1;
+  }
+}
