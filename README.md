@@ -27,14 +27,27 @@ npm run build
 npm start
 ```
 
+## Push to GitHub
+
+From the project folder (after [creating an empty repo](https://github.com/new) on GitHub—no README, no `.gitignore`):
+
+```bash
+git remote add origin https://github.com/YOUR_USER/YOUR_REPO.git
+git push -u origin main
+```
+
+Use your real repo URL (HTTPS or SSH).
+
 ## Deploy on Vercel
 
-1. Push the repository to GitHub, GitLab, or Bitbucket (or use the Vercel CLI with `vercel`).
-2. In the [Vercel dashboard](https://vercel.com/new), **Import** the project.
+1. Push the repository to GitHub (see above).
+2. In the [Vercel dashboard](https://vercel.com/new), sign in with GitHub and **Import** the repository.
 3. **Framework Preset:** Next.js (auto-detected).
-4. **Build Command:** `npm run build` (default).
-5. **Output:** Next.js default (no custom `output` needed).
-6. Deploy. No environment variables are required for the current version.
+4. **Root Directory:** leave default (repository root).
+5. **Build Command:** `npm run build` (default).
+6. **Install Command:** `npm install` (default).
+7. Under **Environment Variables**, add any keys you use locally (see [`.env.example`](.env.example)). For mock-only valuation, `VALUATION_PROVIDER=mock` is enough—or omit it; the app defaults to mock when unset.
+8. Deploy.
 
 ### Notes
 
